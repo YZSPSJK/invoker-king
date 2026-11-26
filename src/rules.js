@@ -5,16 +5,16 @@ const ELEMENTS = {
 };
 
 const SPELLS = {
-  frost: { name: '霜印', recipe: 'iii', color: '#77d7fb' },
-  mist: { name: '雾隐', recipe: 'iit', color: '#b1d3ff' },
-  wall: { name: '冻界', recipe: 'iif', color: '#8ab8ff' },
-  pulse: { name: '雷鸣', recipe: 'ttt', color: '#d0abfc' },
-  storm: { name: '风涡', recipe: 'itt', color: '#9baffb' },
-  charge: { name: '电弧', recipe: 'ttf', color: '#f3c4ff' },
-  solar: { name: '烈阳', recipe: 'fff', color: '#ffcb82' },
-  ember: { name: '余烬', recipe: 'iff', color: '#f7a095' },
-  meteor: { name: '赤星', recipe: 'tff', color: '#ff906d' },
-  prism: { name: '三相震', recipe: 'itf', color: '#85e7c4' }
+  frost: { name: '急速冷却', recipe: 'iii', color: '#77d7fb' },
+  mist: { name: '幽灵漫步', recipe: 'iit', color: '#b1d3ff' },
+  wall: { name: '寒冰之墙', recipe: 'iif', color: '#8ab8ff' },
+  pulse: { name: '电磁脉冲', recipe: 'ttt', color: '#d0abfc' },
+  storm: { name: '强袭飓风', recipe: 'itt', color: '#9baffb' },
+  charge: { name: '灵动迅捷', recipe: 'ttf', color: '#f3c4ff' },
+  solar: { name: '阳炎冲击', recipe: 'fff', color: '#ffcb82' },
+  ember: { name: '熔炉精灵', recipe: 'iff', color: '#f7a095' },
+  meteor: { name: '混沌陨石', recipe: 'tff', color: '#ff906d' },
+  prism: { name: '超震声波', recipe: 'itf', color: '#85e7c4' }
 };
 
 const LEVELS = [
@@ -32,30 +32,39 @@ const spellForRecipe = Object.fromEntries(Object.entries(SPELLS).map(([id, spell
 const COOLDOWN = 1400;
 
 function startRun(levelIndex, now, tutorial) {
-  return { levelIndex, orbs: [], slots: [null, null], slotBorn: [0, 0], serial: 0, cooldowns: {}, index: 0, errors: 0,
+  return { levelIndex, orbs: [], orbSerial: 0, orbPulse: [0, 0, 0], invokeAt: 0,
+    slots: [null, null], slotBorn: [0, 0], serial: 0, cooldowns: {}, index: 0, errors: 0,
     startedAt: now, targetAt: now, endedAt: null, status: 'playing', feedback: null, tutorial };
 }
 
-function addOrb(run, element) {
+function addOrb(run, element, now) {
   if (run.status !== 'playing' || !ELEMENTS[element]) return;
   run.orbs = [...run.orbs.slice(-2), element];
+  run.orbSerial = (run.orbSerial || 0) + 1;
+  if (!Array.isArray(run.orbPulse)) run.orbPulse = [0, 0, 0];
+  if (typeof now === 'number') run.orbPulse[(run.orbSerial - 1) % 3] = now;
 }
 
 function targetOf(run) {
   return LEVELS[run.levelIndex].spells[run.index];
 }
 
-function invoke(run) {
+function invoke(run, now) {
   if (run.status !== 'playing') return { kind: 'idle' };
   const spell = spellForRecipe[run.orbs.slice().sort().join('')];
   if (!spell) return { kind: 'need-orbs' };
-  // Existing skills keep their slot; a new skill fills an empty slot, otherwise replaces the oldest one.
+  if (typeof now === 'number') run.invokeAt = now;
+  // Existing skills keep their slot; a new skill joins the queue after older skills.
   if (!run.slots.includes(spell)) {
-    let slot = run.slots.indexOf(null);
-    if (slot === -1) slot = run.slotBorn[0] <= run.slotBorn[1] ? 0 : 1;
+    const queued = run.slots
+      .map((id, index) => ({ id, born: run.slotBorn[index] }))
+      .filter(entry => entry.id)
+      .sort((left, right) => left.born - right.born);
+    if (queued.length === 2) queued.shift();
     run.serial += 1;
-    run.slots[slot] = spell;
-    run.slotBorn[slot] = run.serial;
+    queued.push({ id: spell, born: run.serial });
+    run.slots = [queued[0]?.id || null, queued[1]?.id || null];
+    run.slotBorn = [queued[0]?.born || 0, queued[1]?.born || 0];
   }
   return { kind: 'invoked', spell };
 }

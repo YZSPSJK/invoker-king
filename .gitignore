@@ -1,2 +1,8 @@
 .DS_Store
 project.private.config.json
+
+# 未使用的素材与原始参考包
+素材包/
+assets/dota/
+assets/pixel/
+assets/pixel-effects/

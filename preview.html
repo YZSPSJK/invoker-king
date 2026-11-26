@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我是卡尔王 · 本地试玩</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #10131d; color: #eee9df; font-family: sans-serif; }
+    body { display: flex; justify-content: center; }
+    main { width: min(100%, 480px); height: 100vh; height: 100dvh; position: relative; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+    .error { position: absolute; inset: 1rem; color: #ffc4b5; }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="game" aria-label="我是卡尔王游戏画面，使用鼠标或触屏操作"></canvas>
+  </main>
+  <script src="preview.js"></script>
+</body>
+</html>

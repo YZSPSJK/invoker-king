@@ -17,11 +17,21 @@ test('十种配方覆盖全部组合，输入顺序无关', () => {
   }
 });
 
-test('球槽先入先出，最多三颗', () => {
+test('球槽先入先出，最多三颗，且物理环绕槽位原地替换不跳位', () => {
   const run = startRun(0, 0, false);
-  orbs(run, 'itf');
-  addOrb(run, 'i');
+  const slotOf = index => ((run.orbSerial - run.orbs.length + index) % 3 + 3) % 3;
+  addOrb(run, 'i', 100);
+  addOrb(run, 't', 200);
+  addOrb(run, 'f', 300);
+  assert.deepEqual(run.orbs, ['i', 't', 'f']);
+  assert.deepEqual([slotOf(0), slotOf(1), slotOf(2)], [0, 1, 2]);
+  // 第四颗球顶掉最早的槽位 0，原有雷(槽位 1)、火(槽位 2) 保持原地不动
+  addOrb(run, 'i', 400);
   assert.deepEqual(run.orbs, ['t', 'f', 'i']);
+  assert.deepEqual([slotOf(0), slotOf(1), slotOf(2)], [1, 2, 0]);
+  assert.deepEqual(run.orbPulse, [400, 200, 300]);
+  invoke(run, 500);
+  assert.equal(run.invokeAt, 500);
 });
 
 test('球数不足不能祈唤，也不扣星', () => {
@@ -31,17 +41,28 @@ test('球数不足不能祈唤，也不扣星', () => {
   assert.equal(run.errors, 0);
 });
 
-test('技能格：新技能补空位，满了替换最早生成的一格，已有技能保持原位', () => {
+test('技能格：新技能按先进先出排列，已有技能保持原位', () => {
   const run = startRun(2, 0, false);
   orbs(run, 'iii'); invoke(run);           // frost -> 0
   orbs(run, 'ttt'); invoke(run);           // pulse -> 1
   assert.deepEqual(run.slots, ['frost', 'pulse']);
   orbs(run, 'iii'); invoke(run);           // 已存在，不变
   assert.deepEqual(run.slots, ['frost', 'pulse']);
-  orbs(run, 'fff'); invoke(run);           // 替换最早的 frost（格 0）
-  assert.deepEqual(run.slots, ['solar', 'pulse']);
-  orbs(run, 'itf'); invoke(run);           // 替换最早的 pulse（格 1）
+  orbs(run, 'fff'); invoke(run);           // 替换最早的 frost
+  assert.deepEqual(run.slots, ['pulse', 'solar']);
+  orbs(run, 'itf'); invoke(run);           // 替换最早的 pulse
   assert.deepEqual(run.slots, ['solar', 'prism']);
+});
+
+test('技能格兼容旧对局中位置与生成顺序不一致的状态', () => {
+  const run = startRun(2, 0, false);
+  run.slots = ['solar', 'pulse'];
+  run.slotBorn = [3, 2];
+  run.serial = 3;
+  orbs(run, 'iii');
+  invoke(run);
+  assert.deepEqual(run.slots, ['solar', 'frost']);
+  assert.deepEqual(run.slotBorn, [3, 4]);
 });
 
 test('施放：空格、冷却不扣星；错误扣星且目标不前进；冷却不因换出刷新', () => {

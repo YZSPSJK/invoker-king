@@ -1,0 +1,65 @@
+{
+  "tool": "OpenAI image_gen",
+  "date": "2026-11-27",
+  "frameSize": [
+    96,
+    96
+  ],
+  "columns": 4,
+  "rows": 2,
+  "frames": 8,
+  "durationMs": 600,
+  "description": "透明序列帧。按行从左到右播放，使用最近邻缩放。",
+  "effects": [
+    {
+      "id": "frost",
+      "file": "frost.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: frost and angular blue ice shards burst outward, freeze then fade"
+    },
+    {
+      "id": "mist",
+      "file": "mist.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: cold mist swirls around an invisible silhouette, drifts away and fades"
+    },
+    {
+      "id": "wall",
+      "file": "wall.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: a horizontal cluster of sharp blue ice crystals emerges upward in sequence, shimmers, melts away"
+    },
+    {
+      "id": "pulse",
+      "file": "pulse.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: a small purple energy core gathers lightning, swells, erupts outward into bright electrical arcs, fading"
+    },
+    {
+      "id": "storm",
+      "file": "storm.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: a vivid blue-violet tornado condenses, grows, swirls with flying debris and disperses"
+    },
+    {
+      "id": "charge",
+      "file": "charge.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: violet electric currents ignite into a ring, surge into bright angular lightning then fade"
+    },
+    {
+      "id": "solar",
+      "file": "solar.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: a faint ground ring brightens, a thick yellow-gold beam descends, impacts, flashes and dissipates"
+    },
+    {
+      "id": "ember",
+      "file": "ember.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: a small original fiery rock golem coalesces from orange sparks, rises, gestures, and burns steadily; no existing characters"
+    },
+    {
+      "id": "meteor",
+      "file": "meteor.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: a glowing fire meteor descends diagonally, hits the ground, explodes with sparks and smoke then fades"
+    },
+    {
+      "id": "prism",
+      "file": "prism.png",
+      "prompt": "Create an original 2D game combat VFX animation sprite sheet. Exact 4 columns by 2 rows of equal square cells, 8 consecutive time-ordered frames left to right, top row then bottom row. Center the effect within EACH cell with consistent fixed position. Each frame occupies the middle 70% of its own cell with generous transparent gutters. No scenery, no interface, no text, no labels, no grid lines, no borders, no checkerboard. Alpha transparent background. Chunky handcrafted 16-bit pixel art, hard stepped edges, coherent shapes, limited saturated palette, rich highlights and dark colored outlines. It will be rendered at 96x96 pixels per frame. Show meaningful changes over time, not identical repeated pictures. Subject: a teal-white expanding crescent energy wave sweeps across, with three successive curved arcs and scattered sparks"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 const { LEVELS, startRun, addOrb, invoke, cast } = require('./src/rules');
-const { W, paint } = require('./src/view');
+const { W, paint, setAssets } = require('./src/view');
+const { SPELLS } = require('./src/rules');
 
 const STORAGE_KEY = 'invoker-king:profile:1';
 const SOUNDS = { tap: 'assets/tap.wav', success: 'assets/success.wav', error: 'assets/error.wav' };
@@ -11,7 +12,7 @@ const sounds = {};
 const profile = loadProfile();
 const game = {
   scene: 'loading', progress: 0, cover: null, profile, rankTab: 0, board: 0,
-  overlay: null, run: null, notice: null, newRecord: false, resultAt: null
+  overlay: null, run: null, notice: null, newRecord: false, resultAt: null, spellEffects: []
 };
 let viewport;
 let hitAreas = [];
@@ -91,6 +92,7 @@ function begin(level, forceTutorial = false) {
   pausedAt = null;
   pauseTotal = 0;
   game.run = startRun(level, Date.now(), level === 0 && (forceTutorial || !profile.guided));
+  game.spellEffects = [];
   game.resultAt = null;
   game.newRecord = false;
   scene('battle');
@@ -121,6 +123,9 @@ function useSkill(slot) {
     return;
   }
   if (result.kind !== 'error' && result.kind !== 'success') return;
+  const castAt = clock();
+  game.spellEffects = game.spellEffects.filter(effect => castAt - effect.at < 950);
+  game.spellEffects.push({ spell: run.feedback.spell, grade: run.feedback.grade, at: castAt });
   playSound(result.kind);
   if (result.kind === 'error') vibration();
   if (run.tutorial && run.index === 2 && !profile.guided) {
@@ -181,10 +186,10 @@ function handle({ action, value }) {
     if (typeof wx.shareAppMessage === 'function') wx.shareAppMessage(getShare());
     else notify('请使用微信右上角菜单分享');
   } else if (action === 'orb') {
-    addOrb(game.run, value);
+    addOrb(game.run, value, clock());
     playSound('tap');
   } else if (action === 'invoke') {
-    const result = invoke(game.run);
+    const result = invoke(game.run, clock());
     if (result.kind === 'need-orbs') notify('先召唤三颗元素');
     if (result.kind === 'invoked') playSound('tap');
   } else if (action === 'cast') useSkill(value);
@@ -253,6 +258,17 @@ async function boot() {
   game.progress = 0.4;
   draw();
   game.cover = await loadImage(COVER);
+  const paths = {
+    invoker: 'assets/sprites/invoker.png', boss: 'assets/sprites/demon-boss.png',
+    i: 'assets/elements/i.png', t: 'assets/elements/t.png',
+    f: 'assets/elements/f.png', invoke: 'assets/elements/invoke.png'
+  };
+  for (const id of Object.keys(SPELLS)) {
+    paths[id] = `assets/skills/${id}.png`;
+    paths[`effect_${id}`] = `assets/spell-animation/${id}.png`;
+  }
+  const loaded = await Promise.all(Object.entries(paths).map(async ([id, path]) => [id, await loadImage(path)]));
+  setAssets(Object.fromEntries(loaded));
   game.progress = 1;
   draw();
   await new Promise(resolve => setTimeout(resolve, Math.max(90, 420 - (Date.now() - started))));
@@ -262,18 +278,19 @@ async function boot() {
 
 function tick() {
   const now = Date.now();
-  if (!hidden && now - lastFrame >= 32) {
+  if (!hidden && now - lastFrame >= 16) {
     lastFrame = now;
     const showResult = game.scene === 'battle' && game.resultAt !== null && !game.overlay && clock() >= game.resultAt;
     if (showResult) game.overlay = 'result';
-    const active = game.scene === 'battle' && (game.overlay !== 'result' || clock() - game.resultAt <= 1900);
+    const active = (game.scene === 'battle' && (game.overlay !== 'result' || clock() - game.resultAt <= 1900))
+      || (game.scene === 'menu' && profile.settings.effects);
     if (game.notice && clock() >= game.notice.until) {
       game.notice = null;
       draw();
     } else if (showResult || (active && game.overlay !== 'pause')) draw();
   }
   if (typeof requestAnimationFrame === 'function') requestAnimationFrame(tick);
-  else setTimeout(tick, 34);
+  else setTimeout(tick, 16);
 }
 
 boot();

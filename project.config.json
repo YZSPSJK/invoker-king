@@ -7,6 +7,10 @@
     "ignore": [
       { "type": "folder", "value": "素材包" },
       { "type": "folder", "value": "tests" },
+      { "type": "folder", "value": "assets/pixel" },
+      { "type": "folder", "value": "assets/pixel-effects" },
+      { "type": "file", "value": "assets/dota/invoker.png" },
+      { "type": "file", "value": "assets/dota/invoker-clear.png" },
       { "type": "file", "value": "PRD.md" }
     ]
   }
