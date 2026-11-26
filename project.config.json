@@ -1,0 +1,13 @@
+{
+  "appid": "touristappid",
+  "projectname": "invoker-king",
+  "compileType": "game",
+  "setting": { "es6": true, "enhance": true, "minified": true },
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "素材包" },
+      { "type": "folder", "value": "tests" },
+      { "type": "file", "value": "PRD.md" }
+    ]
+  }
+}
