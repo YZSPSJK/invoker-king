@@ -53,6 +53,8 @@ test('整局冒烟：首页 → 引导通关第一关 → 失败 → 各页面',
   await new Promise(r => setTimeout(r, 600));
   assert.equal(app.game.scene, 'menu');
   assert.equal(app.game.cover, null, '封面不可用时使用画布绘制');
+  assert.ok(ctx.calls.fillText.includes('三相手速'));
+  assert.equal(handlers.share().title, '三相手速 · 来试试你的搓招手速');
 
   const vp = app.viewport();
   const tap = (action, value) => {
@@ -97,7 +99,7 @@ test('整局冒烟：首页 → 引导通关第一关 → 失败 → 各页面',
   assert.equal(profile.records[0].stars, 3);
 
   tap('share');
-  assert.match(shared.at(-1).title, /第 1 关 · \d+\.\d{2} 秒/);
+  assert.match(shared.at(-1).title, /^《三相手速》第 1 关 · \d+\.\d{2} 秒$/);
 
   // 第二关：三次失误判负
   tap('next');

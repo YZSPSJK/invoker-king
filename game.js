@@ -150,9 +150,9 @@ function useSkill(slot) {
 function getShare() {
   if (game.scene === 'battle' && game.run.status === 'cleared') {
     const seconds = ((game.run.endedAt - game.run.startedAt) / 1000).toFixed(2);
-    return { ...shareUrl, title: `《我是卡尔王》第 ${game.run.levelIndex + 1} 关 · ${seconds} 秒` };
+    return { ...shareUrl, title: `《三相手速》第 ${game.run.levelIndex + 1} 关 · ${seconds} 秒` };
   }
-  return { ...shareUrl, title: '我是卡尔王 · 来试试你的搓招手速' };
+  return { ...shareUrl, title: '三相手速 · 来试试你的搓招手速' };
 }
 
 function pause() {

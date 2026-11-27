@@ -969,7 +969,7 @@ function home(ctx, game, { top, height, bottom, now }, hits) {
     });
   }
   else mark(ctx, 'prism', 195, artY, 42, GOLD);
-  text(ctx, '我是卡尔王', 195, artY + 118, 44, INK, 'center', 850);
+  text(ctx, '三相手速', 195, artY + 118, 44, INK, 'center', 850);
   text(ctx, '搓球 · 祈唤 · 施放', 195, artY + 161, 15, GOLD);
   if (game.scene === 'loading') {
     const y = height - bottom - 90;
